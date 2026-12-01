@@ -136,6 +136,35 @@ fica restrito à rede interna e ao loopback do host. Use-o apenas para aplicaç�
 de desenvolvimento confiáveis e não publique a porta 3000 em interfaces
 externas.
 
+## Cliente PHP no DevContainer do WordPress
+
+O [cliente PHP](../web-qa/clients/php/LabPlaywright.php) usa o Chromium
+do serviço `web-qa` com PHP CLI 8.0+ e acesso à `infra-network`. A pasta
+`web-qa/clients/php/` contém o cliente e o comando de captura. Se o
+repositório do Lab estiver fora do workspace do WordPress, copie essa
+pasta para `web-qa/clients/php/` no projeto WordPress.
+
+Na raiz do projeto, rode:
+
+```bash
+php web-qa/clients/php/screenshot.php http://wordpress.lab.test/ web-qa-artifacts/wordpress-home.png
+```
+
+Use a URL do WordPress vista pelo navegador remoto, com o domínio e a
+porta configurados no Lab. O arquivo PNG é gravado no workspace que
+executou o comando. Em um repositório WordPress separado, inclua
+`/web-qa-artifacts/` no `.gitignore` desse projeto.
+
+O comando imprime o status HTTP e devolve código de saída diferente
+de zero em caso de falha. O cliente também expõe `click()` e `fill()`
+por seletor para pequenos fluxos. Ele usa o protocolo interno do
+Playwright e foi feito para a versão 1.65.1 deste Lab. Ao mudar a versão
+do servidor, teste o cliente novamente. O comando aceita os overrides
+`QA_HOST`, `QA_PORT` e `QA_PLAYWRIGHT_VERSION`.
+
+Para orientar um agente no início da sessão, copie o
+[prompt de Web QA](PROMPT-WEB-QA.md).
+
 ## Playwright local, Browserless ou Playwright Server?
 
 | Opção | Vantagens | Custos e limites |

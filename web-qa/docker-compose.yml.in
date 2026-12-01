@@ -15,16 +15,12 @@ services:
     environment:
       HOME: /tmp
       QA_DOMAIN: "@DOMAIN@"
-      QA_TRAEFIK_PORT: "@HTTP_PORT@"
+      QA_TRAEFIK_PORT: "80"
       QA_ARTIFACTS: /artifacts
     ports:
       - "127.0.0.1:3000:3000"
     volumes:
       - @ARTIFACTS_MOUNT@
-    extra_hosts:
-      - "wordpress.@DOMAIN@:host-gateway"
-      - "mautic.@DOMAIN@:host-gateway"
-      - "n8n.@DOMAIN@:host-gateway"
     healthcheck:
       test: ["CMD", "node", "-e", "const s=require('node:net').connect(3000,'127.0.0.1',()=>s.end());s.on('error',()=>process.exit(1))"]
       interval: 15s

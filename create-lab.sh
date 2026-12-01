@@ -529,7 +529,9 @@ $TRAEFIK_SECURITY
       - traefik.http.middlewares.dashboard.redirectregex.replacement=http://traefik.${DOMAIN}${HTTP_SUFFIX}/dashboard/
 
     networks:
-      - infra
+      infra:
+        aliases:
+$(lab_traefik_aliases "$DOMAIN")
 
 networks:
   infra:
@@ -621,9 +623,7 @@ $SSH_AGENT_MOUNT
       - traefik.http.services.wordpress.loadbalancer.server.port=80
 
     networks:
-      infra:
-        aliases:
-          - wordpress.${DOMAIN}
+      - infra
 
 networks:
   infra:
@@ -681,6 +681,13 @@ USER root
 RUN apt-get update \
     && apt-get install -y --no-install-recommends openssh-client \
     && rm -rf /var/lib/apt/lists/*
+
+# The Mautic updater extracts assets in place as www-data.
+RUN chown www-data:www-data \
+    /var/www/html/docroot/media/css/app.css \
+    /var/www/html/docroot/media/css/libraries.css \
+    /var/www/html/docroot/media/js/app.js \
+    /var/www/html/docroot/media/js/libraries.js
 EOF_MAUTIC_DOCKERFILE
 
 cat > "$BASE/mautic/docker-compose.yml" <<EOF_MAUTIC
@@ -1436,7 +1443,6 @@ if should_create_service "web-qa"; then
       *'@USER@'*) line="${line//@USER@/$QA_USER}" ;;
       *'@USERNS@'*) [[ -n "$QA_USERNS" ]] || continue; line="$QA_USERNS" ;;
       *'@DOMAIN@'*) line="${line//@DOMAIN@/$DOMAIN}" ;;
-      *'@HTTP_PORT@'*) line="${line//@HTTP_PORT@/$HTTP_PORT}" ;;
       *'@ARTIFACTS_MOUNT@'*) line="      - $(yaml_path "$DATA/web-qa/artifacts:/artifacts${BIND_LABEL}")" ;;
     esac
     printf '%s\n' "$line"

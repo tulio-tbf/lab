@@ -485,13 +485,10 @@ docker exec -i -e MYSQL_PWD=wordpress123 wordpress-db \
 Se for uma instalação nova, conclua o assistente e crie as credenciais do
 primeiro usuário. As credenciais de aplicação não são definidas no Compose.
 
+Consulte o [guia do Mautic](GUIA-MAUTIC.md) para acessar o container,
+executar a CLI e atualizar a imagem.
+
 ```bash
-docker exec -it mautic sh
-docker exec mautic php /var/www/html/bin/console about
-docker exec mautic php /var/www/html/bin/console cache:clear
-docker exec mautic php /var/www/html/bin/console mautic:segments:update
-docker exec mautic php /var/www/html/bin/console mautic:campaigns:update
-docker exec mautic php /var/www/html/bin/console mautic:campaigns:trigger
 docker exec mautic git --version
 ```
 
@@ -523,6 +520,9 @@ docker exec -i -e MYSQL_PWD=mautic123 mautic-db \
 ```
 
 ### n8n
+
+Consulte o [guia do n8n](GUIA-N8N.md) para acessar o container,
+executar a CLI e atualizar a imagem.
 
 ```bash
 docker exec -it n8n sh

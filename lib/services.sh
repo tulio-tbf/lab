@@ -213,6 +213,15 @@ lab_choose_services() {
 # Serviços publicados pelo Traefik em <serviço>.<domínio>.
 LAB_WEB_SERVICES=(traefik wordpress mautic n8n minio portainer adminer pgadmin mailhog evolution-api qdrant open-webui searxng)
 
+# Aliases do Traefik no DNS da rede compartilhada.
+lab_traefik_aliases() {
+  local domain="$1"
+  local service
+  for service in "${LAB_WEB_SERVICES[@]}"; do
+    printf '          - %s.%s\n' "$service" "$domain"
+  done
+}
+
 # Um serviço existe quando tem docker-compose.yml ou roda fora do engine
 # (EXTERNAL.txt, como o Ollama nativo ou remoto).
 lab_service_exists() {

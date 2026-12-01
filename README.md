@@ -90,9 +90,11 @@ Instalações Docker e Podman usam bases, diretórios de dados e volumes
 independentes. Uma migração entre engines requer backup, nova instalação e
 restauração manual.
 
-- [Orientação de escolha da engine](ESCOLHA-DA-ENGINE.md)
-- [Guia de administração do Podman](GUIA-PODMAN.md)
-- [Guia de administração do Docker](GUIA-DOCKER.md)
+- [Orientação de escolha da engine](DOC/ESCOLHA-DA-ENGINE.md)
+- [Guia de administração do Podman](DOC/GUIA-PODMAN.md)
+- [Guia de administração do Docker](DOC/GUIA-DOCKER.md)
+- [Guia do Mautic e comandos da CLI](DOC/GUIA-MAUTIC.md)
+- [Guia do n8n e comandos da CLI](DOC/GUIA-N8N.md)
 
 ## Plataforma suportada
 
@@ -200,7 +202,7 @@ docker compose exec -T web-qa node examples/n8n-availability.mjs
 docker compose exec -T web-qa node examples/mautic-availability.mjs
 ```
 
-O DevContainer conectado à `infra-network` usa o servidor MCP configurado em [`.vscode/mcp.json`](.vscode/mcp.json), sem instalar browsers no projeto. O [guia de Web QA](web-qa/README.md) explica a conexão, a gravação de vídeos, os exemplos de responsividade e a comparação com Browserless.
+O DevContainer conectado à `infra-network` usa o servidor MCP configurado em [`.vscode/mcp.json`](.vscode/mcp.json), sem instalar browsers no projeto. O [guia de Web QA](DOC/GUIA-WEB-QA.md) explica a conexão, a gravação de vídeos, os exemplos de responsividade e a comparação com Browserless.
 
 ## Instalação rápida
 
@@ -436,6 +438,12 @@ mailhog:1025
 ## Hosts locais
 
 O instalador gera `~/docker-shared/hosts-lab.txt` com os serviços existentes.
+Esse arquivo é para o host. Dentro da `infra-network`, os domínios das
+aplicações apontam para o Traefik pelo DNS da rede. Use a porta interna 80
+para essas URLs. Se um DevContainer já tiver entradas próprias que apontam
+esses nomes para `127.0.0.1`, remova essas entradas e recrie o DevContainer
+para que ele consulte o DNS da rede.
+
 Para aplicar o bloco gerenciado ao sistema:
 
 ```bash
